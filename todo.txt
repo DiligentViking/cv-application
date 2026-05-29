@@ -4,3 +4,7 @@ Todo:
 
 -The theme will be cool/groovy/casual.  And lean into that to where it is somewhat funny.
 -Or maybe lean more toward modern look. It will look clean and professional. Would be good for portfolio resume 😉
+
+-One strategy for the preview section could be to show placeholder values (e.g. "John Doe"), that are replaced by your input the moment you start typing.
+-If I go the refresh-button route, then I prob should have the placeholder values there.
+-But I think it will be more satisfying to have nothing be there at first, and the section for each field appears as you type it.
