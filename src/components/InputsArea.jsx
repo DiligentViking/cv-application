@@ -13,6 +13,10 @@ export function InputsArea() {
       <InputSection sectionClass="school-stuff" sectionTitle="School Stuff">
         <StudyGroup studyTitle="General Studies" />
       </InputSection>
+
+      <InputSection sectionClass="practical-exp" sectionTitle="Practical Exp">
+        <JobGroup jobTitle="Chickfila" />
+      </InputSection>
     </>
   );
 }
@@ -20,7 +24,7 @@ export function InputsArea() {
 function InputSection({ sectionClass, sectionTitle, children }) {
   return (
     <div className={"input-section " + sectionClass}>
-      <h2 className="input-section-title">{sectionTitle}</h2>
+      <h2>{sectionTitle}</h2>
       {children}
     </div>
   );
@@ -35,12 +39,23 @@ function LabeledInput({ labelText, inputType }) {
   );
 }
 
-function StudyGroup({ studyGroupClass = "", studyTitle }) {
+function StudyGroup({ studyTitle }) {
   return (
-    <div className={"study-group-class " + studyGroupClass}>
+    <div className={"study-group "}>
       <h3>{studyTitle}</h3>
       <LabeledInput labelText="Study Place: " />
       <LabeledInput labelText="Study Date: " />
+    </div>
+  );
+}
+
+function JobGroup({ jobTitle }) {
+  return (
+    <div className="job-group">
+      <h3>{jobTitle}</h3>
+      <LabeledInput labelText="Position: " />
+      <LabeledInput labelText="Description: " />
+      <LabeledInput labelText="Date: " />
     </div>
   );
 }

@@ -20,7 +20,7 @@ export default defineConfig([
     rules: {
       "no-unused-vars": "warn",
       "no-unassigned-vars": "warn",
-      "no-undef": "warn",
+      // "no-undef": "warn",
     },
   },
 ]);

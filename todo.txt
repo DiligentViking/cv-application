@@ -1,0 +1,6 @@
+Todo:
+
+-Maybe it gives you more details on what the field is, when you focus or hover on the field (prob just hover) (and maybe tab-focus for keyboard users).
+
+-The theme will be cool/groovy/casual.  And lean into that to where it is somewhat funny.
+-Or maybe lean more toward modern look. It will look clean and professional. Would be good for portfolio resume 😉
