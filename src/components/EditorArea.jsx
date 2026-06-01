@@ -1,10 +1,10 @@
-import "../styles/InputsArea.css";
+import "../styles/EditorArea.css";
 
-export function InputsArea() {
+export function EditorArea() {
   return (
-    <div className="inputs-area">
+    <div className="editor-area">
       <InputSection
-        sectionClass="inputs-general-info"
+        sectionClass="editor-general-info"
         sectionTitle="General Info"
       >
         <LabeledInput labelText="First name: " />
@@ -14,14 +14,14 @@ export function InputsArea() {
       </InputSection>
 
       <InputSection
-        sectionClass="inputs-school-stuff"
+        sectionClass="editor-school-stuff"
         sectionTitle="School Stuff"
       >
         <StudyGroup studyTitle="General Studies" />
       </InputSection>
 
       <InputSection
-        sectionClass="inputs-practical-exp"
+        sectionClass="editor-practical-exp"
         sectionTitle="Practical Exp"
       >
         <JobGroup jobTitle="Chickfila" />
@@ -32,7 +32,7 @@ export function InputsArea() {
 
 function StudyGroup({ studyTitle }) {
   return (
-    <div className={"inputs-study-group "}>
+    <div className={"editor-study-group "}>
       <h3>{studyTitle}</h3>
       <LabeledInput labelText="Study Place: " />
       <LabeledInput labelText="Study Date: " />
@@ -42,7 +42,7 @@ function StudyGroup({ studyTitle }) {
 
 function JobGroup({ jobTitle }) {
   return (
-    <div className="inputs-job-group">
+    <div className="editor-job-group">
       <h3>{jobTitle}</h3>
       <LabeledInput labelText="Position: " />
       <LabeledInput labelText="Description: " />

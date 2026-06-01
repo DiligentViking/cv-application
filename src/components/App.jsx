@@ -1,7 +1,7 @@
 import "../styles/App.css";
 import { Header } from "./Header.jsx";
 import { Footer } from "./Footer.jsx";
-import { InputsArea } from "./InputsArea.jsx";
+import { EditorArea } from "./EditorArea.jsx";
 import { PreviewArea } from "./PreviewArea.jsx";
 
 function App() {
@@ -9,7 +9,7 @@ function App() {
     <div className="app">
       <Header />
       <main>
-        <InputsArea />
+        <EditorArea />
         <PreviewArea />
       </main>
       <Footer />
