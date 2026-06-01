@@ -12,3 +12,5 @@ Todo:
 
 -On those study/job groups you have to add, I will make it where the title is clickable and editable.
 -And hm perhaps I should do that for also the h2 titles?
+
+-Consider making the EditorArea and PreviewArea <section>
