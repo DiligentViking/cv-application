@@ -1,15 +1,17 @@
 import "../styles/PreviewArea.css";
 
-export function PreviewArea() {
+export function PreviewArea({ generalInfo }) {
   return (
     <div className="preview-area">
-      <h2 className="preview-name">Mand O. Lorian</h2>
+      <h2 className="preview-name">
+        {generalInfo.firstName + " " + generalInfo.lastName}
+      </h2>
       <a className="preview-email" href="mailto:notarealmando@newrepublic.com">
-        notarealmando@newrepublic.com
+        {generalInfo.email}
       </a>
       <br />
       <a className="preview-phone" href="tel:404-404-4040">
-        404-404-4040
+        {generalInfo.phone}
       </a>
       <br />
       <br />

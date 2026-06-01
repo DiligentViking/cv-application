@@ -1,36 +1,49 @@
 import "../styles/EditorArea.css";
 
-export function EditorArea() {
+export function EditorArea({
+  updateFirstName,
+  updateLastName,
+  updateEmail,
+  updatePhone,
+}) {
   return (
     <div className="editor-area">
       <InputSection
         sectionClass="editor-general-info"
         sectionTitle="General Info"
       >
-        <LabeledInput labelText="First name: " />
-        <LabeledInput labelText="Last name: " />
-        <LabeledInput labelText="Email: " inputType="email" />
-        <LabeledInput labelText="Phone: " inputType="tel" />
+        <LabeledInput labelText="First name: " onChange={updateFirstName} />
+        <LabeledInput labelText="Last name: " onChange={updateLastName} />
+        <LabeledInput
+          labelText="Email: "
+          inputType="email"
+          onChange={updateEmail}
+        />
+        <LabeledInput
+          labelText="Phone: "
+          inputType="tel"
+          onChange={updatePhone}
+        />
       </InputSection>
 
       <InputSection
         sectionClass="editor-school-stuff"
         sectionTitle="School Stuff"
       >
-        <StudyGroup studyTitle="General Studies" />
+        <EditorStudyGroup studyTitle="General Studies" />
       </InputSection>
 
       <InputSection
         sectionClass="editor-practical-exp"
         sectionTitle="Practical Exp"
       >
-        <JobGroup jobTitle="Chickfila" />
+        <EditorJobGroup jobTitle="Chickfila" />
       </InputSection>
     </div>
   );
 }
 
-function StudyGroup({ studyTitle }) {
+function EditorStudyGroup({ studyTitle }) {
   return (
     <div className={"editor-study-group "}>
       <h3>{studyTitle}</h3>
@@ -40,7 +53,7 @@ function StudyGroup({ studyTitle }) {
   );
 }
 
-function JobGroup({ jobTitle }) {
+function EditorJobGroup({ jobTitle }) {
   return (
     <div className="editor-job-group">
       <h3>{jobTitle}</h3>
@@ -60,11 +73,11 @@ function InputSection({ sectionClass, sectionTitle, children }) {
   );
 }
 
-function LabeledInput({ labelText, inputType }) {
+function LabeledInput({ labelText, inputType, onChange }) {
   return (
     <div className="labeled-input-group">
       <label>{labelText}</label>
-      <input type={inputType} />
+      <input type={inputType} onChange={onChange} />
     </div>
   );
 }
