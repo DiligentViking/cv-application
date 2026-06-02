@@ -1,3 +1,4 @@
+import { useState } from "react";
 import "../styles/EditorArea.css";
 
 export function EditorArea({
@@ -6,6 +7,18 @@ export function EditorArea({
   practicalExp,
   updateFuncs,
 }) {
+  const [editTitleId, setEditTitleId] = useState(null);
+
+  function editTitle(e) {
+    setEditTitleId(e.target.dataset.id);
+  }
+
+  function confirmTitleEdit(e) {
+    if (e.key === "Enter") {
+      setEditTitleId(null);
+    }
+  }
+
   return (
     <div className="editor-area">
       <InputSection
@@ -44,9 +57,20 @@ export function EditorArea({
       >
         {schoolStuff.map((studyGroup) => (
           <div className="editor-study-group" key={studyGroup.id}>
-            <h3 onClick={updateFuncs.studyTitle} data-id={studyGroup.id}>
-              {studyGroup.studyTitle}
-            </h3>
+            {!(editTitleId === studyGroup.id) ? (
+              <h3 onClick={editTitle} data-id={studyGroup.id}>
+                {studyGroup.studyTitle}
+              </h3>
+            ) : (
+              <LabeledInput
+                labelText=""
+                inputType="text"
+                inputValue={studyGroup.studyTitle}
+                onKeyDown={confirmTitleEdit}
+                onChange={updateFuncs.studyTitle}
+                dataId={studyGroup.id}
+              />
+            )}
             <LabeledInput
               labelText="Study Place: "
               inputType="text"
@@ -71,9 +95,20 @@ export function EditorArea({
       >
         {practicalExp.map((jobGroup) => (
           <div className="editor-job-group" key={jobGroup.id}>
-            <h3 onClick={updateFuncs.title} data-id={jobGroup.id}>
-              {jobGroup.title}
-            </h3>
+            {!(editTitleId === jobGroup.id) ? (
+              <h3 onClick={editTitle} data-id={jobGroup.id}>
+                {jobGroup.title}
+              </h3>
+            ) : (
+              <LabeledInput
+                labelText=""
+                inputType="text"
+                inputValue={jobGroup.title}
+                onKeyDown={confirmTitleEdit}
+                onChange={updateFuncs.title}
+                dataId={jobGroup.id}
+              />
+            )}
             <LabeledInput
               labelText="Position: "
               inputType="text"
@@ -111,13 +146,21 @@ function InputSection({ sectionClass, sectionTitle, children }) {
   );
 }
 
-function LabeledInput({ labelText, inputType, inputValue, onChange, dataId }) {
+function LabeledInput({
+  labelText,
+  inputType,
+  inputValue,
+  onChange,
+  onKeyDown,
+  dataId,
+}) {
   return (
     <div className="labeled-input-group">
       <label>{labelText}</label>
       <input
         type={inputType}
         value={inputValue}
+        onKeyDown={onKeyDown}
         onChange={onChange}
         data-id={dataId}
       />

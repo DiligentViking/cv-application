@@ -59,8 +59,6 @@ function App() {
   const [schoolStuff, setSchoolStuff] = useState(initialSchoolStuff);
   const [practicalExp, setPracticalExp] = useState(initialPracticalExp);
 
-  console.log(practicalExp);
-
   const updateFuncs = {
     // General Info //
     firstName: (e) => updateState(e, generalInfo, setGeneralInfo, "firstName"),
@@ -72,7 +70,8 @@ function App() {
     phone: (e) => updateState(e, generalInfo, setGeneralInfo, "phone"),
 
     // School Stuff //
-    studyTitle: (e) => e.target.dataset.id,
+    studyTitle: (e) =>
+      updateGroupState(e, schoolStuff, setSchoolStuff, "studyTitle"),
 
     studyPlace: (e) =>
       updateGroupState(e, schoolStuff, setSchoolStuff, "studyPlace"),
@@ -81,7 +80,7 @@ function App() {
       updateGroupState(e, schoolStuff, setSchoolStuff, "studyDate"),
 
     // Practical Exp //
-    title: (e) => e.target.dataset.id,
+    title: (e) => updateGroupState(e, practicalExp, setPracticalExp, "title"),
 
     position: (e) =>
       updateGroupState(e, practicalExp, setPracticalExp, "position"),

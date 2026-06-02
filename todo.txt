@@ -18,3 +18,6 @@ Todo:
 -idea: hovering over an element in the preview area highlights its corresponding input the editor area, and clicking it focuses the input. (so put the data-id on those elems)
 
 -Make take "study-" prefix off some variables.  Some organization refactors will result.
+-prob need to put the update funcs in the objects themselves!  So it is kind of like classes.
+
+-Studygroup and Jobgroup seem too similar.  Need to make DRY.
