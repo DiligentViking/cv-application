@@ -1,6 +1,6 @@
 import "../styles/PreviewArea.css";
 
-export function PreviewArea({ generalInfo, schoolStuff }) {
+export function PreviewArea({ generalInfo, schoolStuff, practicalExp }) {
   return (
     <div className="preview-area">
       <h2 className="preview-name">
@@ -31,11 +31,14 @@ export function PreviewArea({ generalInfo, schoolStuff }) {
       <hr />
       <div className="preview-practical-exp">
         <h2>Practical Exp</h2>
-        <div className="preview-job-group">
-          <h3>Mercenary</h3>
-          <p>One-man army</p>
-          <p>3021-present</p>
-        </div>
+        {practicalExp.map((jobGroup) => (
+          <div className="preview-study-group" key={jobGroup.id}>
+            <h3>{jobGroup.title}</h3>
+            <p>{jobGroup.position}</p>
+            <p>{jobGroup.description}</p>
+            <p>{jobGroup.date}</p>
+          </div>
+        ))}
       </div>
     </div>
   );

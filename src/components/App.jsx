@@ -29,6 +29,16 @@ const initialSchoolStuff = [
   },
 ];
 
+const initialPracticalExp = [
+  {
+    id: crypto.randomUUID().slice(0, 7),
+    title: "Chickfila",
+    position: "burger flipper",
+    description: "flippin burgers",
+    date: "2026-2026",
+  },
+];
+
 function updateState(e, sectionObj, sectionObjFunc, key) {
   sectionObjFunc({ ...sectionObj, [key]: e.target.value });
 }
@@ -47,8 +57,9 @@ function updateGroupState(e, sectionObj, sectionObjFunc, key) {
 function App() {
   const [generalInfo, setGeneralInfo] = useState(initialGeneralInfo);
   const [schoolStuff, setSchoolStuff] = useState(initialSchoolStuff);
+  const [practicalExp, setPracticalExp] = useState(initialPracticalExp);
 
-  console.log(schoolStuff);
+  console.log(practicalExp);
 
   const updateFuncs = {
     // General Info //
@@ -70,6 +81,16 @@ function App() {
       updateGroupState(e, schoolStuff, setSchoolStuff, "studyDate"),
 
     // Practical Exp //
+    title: (e) => e.target.dataset.id,
+
+    position: (e) =>
+      updateGroupState(e, practicalExp, setPracticalExp, "position"),
+
+    description: (e) =>
+      updateGroupState(e, practicalExp, setPracticalExp, "description"),
+
+    date: (e) =>
+      updateGroupState(e, practicalExp, setPracticalExp, "date"),
   };
 
   return (
@@ -79,13 +100,13 @@ function App() {
         <EditorArea
           generalInfo={generalInfo}
           schoolStuff={schoolStuff}
+          practicalExp={practicalExp}
           updateFuncs={updateFuncs}
-          // practicalExp={practicalExp}
         />
         <PreviewArea
           generalInfo={generalInfo}
           schoolStuff={schoolStuff}
-          // practicalExp={practicalExp}
+          practicalExp={practicalExp}
         />
       </main>
       <Footer />

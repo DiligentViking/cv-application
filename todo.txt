@@ -14,3 +14,7 @@ Todo:
 -And hm perhaps I should do that for also the h2 titles?
 
 -Consider making the EditorArea and PreviewArea <section>
+
+-idea: hovering over an element in the preview area highlights its corresponding input the editor area, and clicking it focuses the input. (so put the data-id on those elems)
+
+-Make take "study-" prefix off some variables.  Some organization refactors will result.

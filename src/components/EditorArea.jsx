@@ -1,6 +1,6 @@
 import "../styles/EditorArea.css";
 
-export function EditorArea({ generalInfo, schoolStuff, updateFuncs }) {
+export function EditorArea({ generalInfo, schoolStuff, practicalExp, updateFuncs }) {
   return (
     <div className="editor-area">
       <InputSection
@@ -64,19 +64,35 @@ export function EditorArea({ generalInfo, schoolStuff, updateFuncs }) {
         sectionClass="editor-practical-exp"
         sectionTitle="Practical Exp"
       >
-        <EditorJobGroup jobTitle="Chickfila" />
+        {practicalExp.map((jobGroup) => (
+          <div className="editor-job-group" key={jobGroup.id}>
+            <h3 onClick={updateFuncs.title} data-id={jobGroup.id}>
+              {jobGroup.title}
+            </h3>
+            <LabeledInput
+              labelText="Position: "
+              inputType="text"
+              inputValue={jobGroup.position}
+              onChange={updateFuncs.position}
+              dataId={jobGroup.id}
+            />
+            <LabeledInput
+              labelText="Description: "
+              inputType="text"
+              inputValue={jobGroup.description}
+              onChange={updateFuncs.description}
+              dataId={jobGroup.id}
+            />
+            <LabeledInput
+              labelText="Date: "
+              inputType="text"
+              inputValue={jobGroup.date}
+              onChange={updateFuncs.date}
+              dataId={jobGroup.id}
+            />
+          </div>
+        ))}
       </InputSection>
-    </div>
-  );
-}
-
-function EditorJobGroup({ jobTitle }) {
-  return (
-    <div className="editor-job-group">
-      <h3>{jobTitle}</h3>
-      <LabeledInput labelText="Position: " />
-      <LabeledInput labelText="Description: " />
-      <LabeledInput labelText="Date: " />
     </div>
   );
 }
