@@ -1,5 +1,3 @@
 import "../styles/Footer.css";
 
-export function Footer() {
-  
-}
+export function Footer() {}

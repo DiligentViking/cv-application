@@ -1,6 +1,11 @@
 import "../styles/EditorArea.css";
 
-export function EditorArea({ generalInfo, schoolStuff, practicalExp, updateFuncs }) {
+export function EditorArea({
+  generalInfo,
+  schoolStuff,
+  practicalExp,
+  updateFuncs,
+}) {
   return (
     <div className="editor-area">
       <InputSection

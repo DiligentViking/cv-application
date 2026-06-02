@@ -89,8 +89,7 @@ function App() {
     description: (e) =>
       updateGroupState(e, practicalExp, setPracticalExp, "description"),
 
-    date: (e) =>
-      updateGroupState(e, practicalExp, setPracticalExp, "date"),
+    date: (e) => updateGroupState(e, practicalExp, setPracticalExp, "date"),
   };
 
   return (

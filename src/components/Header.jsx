@@ -1,5 +1,3 @@
 import "../styles/Header.css";
 
-export function Header() {
-  
-}
+export function Header() {}
