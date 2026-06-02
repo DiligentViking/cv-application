@@ -59,6 +59,30 @@ function App() {
   const [schoolStuff, setSchoolStuff] = useState(initialSchoolStuff);
   const [practicalExp, setPracticalExp] = useState(initialPracticalExp);
 
+  const addStudyGroup = () => {
+    setSchoolStuff([
+      ...schoolStuff,
+      {
+        id: crypto.randomUUID().slice(0, 7),
+        studyTitle: "",
+        studyPlace: "",
+        studyDate: "",
+      },
+    ]);
+  };
+  const addJobGroup = () => {
+    setPracticalExp([
+      ...practicalExp,
+      {
+        id: crypto.randomUUID().slice(0, 7),
+        title: "",
+        position: "",
+        description: "",
+        date: "",
+      },
+    ]);
+  };
+
   const updateFuncs = {
     // General Info //
     firstName: (e) => updateState(e, generalInfo, setGeneralInfo, "firstName"),
@@ -99,6 +123,8 @@ function App() {
           generalInfo={generalInfo}
           schoolStuff={schoolStuff}
           practicalExp={practicalExp}
+          addStudyGroup={addStudyGroup}
+          addJobGroup={addJobGroup}
           updateFuncs={updateFuncs}
         />
         <PreviewArea

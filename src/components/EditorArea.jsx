@@ -5,6 +5,8 @@ export function EditorArea({
   generalInfo,
   schoolStuff,
   practicalExp,
+  addStudyGroup,
+  addJobGroup,
   updateFuncs,
 }) {
   const [editTitleId, setEditTitleId] = useState(null);
@@ -57,7 +59,8 @@ export function EditorArea({
       >
         {schoolStuff.map((studyGroup) => (
           <div className="editor-study-group" key={studyGroup.id}>
-            {!(editTitleId === studyGroup.id) ? (
+            {!(editTitleId === studyGroup.id) &&
+            studyGroup.studyTitle.length ? (
               <h3 onClick={editTitle} data-id={studyGroup.id}>
                 {studyGroup.studyTitle}
               </h3>
@@ -88,6 +91,8 @@ export function EditorArea({
           </div>
         ))}
       </InputSection>
+      <br />
+      <button onClick={addStudyGroup}>Add study group</button>
 
       <InputSection
         sectionClass="editor-practical-exp"
@@ -95,7 +100,7 @@ export function EditorArea({
       >
         {practicalExp.map((jobGroup) => (
           <div className="editor-job-group" key={jobGroup.id}>
-            {!(editTitleId === jobGroup.id) ? (
+            {!(editTitleId === jobGroup.id) && jobGroup.title.length ? (
               <h3 onClick={editTitle} data-id={jobGroup.id}>
                 {jobGroup.title}
               </h3>
@@ -133,6 +138,8 @@ export function EditorArea({
           </div>
         ))}
       </InputSection>
+      <br />
+      <button onClick={addJobGroup}>Add job group</button>
     </div>
   );
 }
