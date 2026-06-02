@@ -14,40 +14,59 @@ const initialGeneralInfo = {
   phone: "",
 };
 
+const initialSchoolStuff = [
+  {
+    id: crypto.randomUUID().slice(0, 7),
+    studyTitle: "General Studies",
+    studyPlace: "Mr Mill's Schools",
+    studyDate: "2010-2011",
+  },
+  {
+    id: crypto.randomUUID().slice(0, 7),
+    studyTitle: "Cell Biology",
+    studyPlace: "Miller Academy",
+    studyDate: "2012-2016",
+  },
+];
+
 function updateState(e, sectionObj, sectionObjFunc, key) {
   sectionObjFunc({ ...sectionObj, [key]: e.target.value });
 }
 
 function App() {
   const [generalInfo, setGeneralInfo] = useState(initialGeneralInfo);
+  const [schoolStuff, setSchoolStuff] = useState(initialSchoolStuff);
 
-  console.log(generalInfo);
+  console.log(schoolStuff);
 
-  const updateFirstName = (e) =>
-    updateState(e, generalInfo, setGeneralInfo, "firstName");
+  const updateFuncs = {
+    // General Info //
+    firstName: (e) => updateState(e, generalInfo, setGeneralInfo, "firstName"),
 
-  const updateLastName = (e) =>
-    updateState(e, generalInfo, setGeneralInfo, "lastName");
+    lastName: (e) => updateState(e, generalInfo, setGeneralInfo, "lastName"),
 
-  const updateEmail = (e) =>
-    updateState(e, generalInfo, setGeneralInfo, "email");
+    email: (e) => updateState(e, generalInfo, setGeneralInfo, "email"),
 
-  const updatePhone = (e) =>
-    updateState(e, generalInfo, setGeneralInfo, "phone");
+    phone: (e) => updateState(e, generalInfo, setGeneralInfo, "phone"),
+
+    // School Stuff //
+
+    // Practical Exp //
+  };
 
   return (
     <div className="app">
       <Header />
       <main>
         <EditorArea
-          updateFirstName={updateFirstName}
-          updateLastName={updateLastName}
-          updateEmail={updateEmail}
-          updatePhone={updatePhone}
+          generalInfo={generalInfo}
+          schoolStuff={schoolStuff}
+          updateFuncs={updateFuncs}
+          // practicalExp={practicalExp}
         />
         <PreviewArea
           generalInfo={generalInfo}
-          // schoolStuff={schoolStuff}
+          schoolStuff={schoolStuff}
           // practicalExp={practicalExp}
         />
       </main>

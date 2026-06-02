@@ -1,28 +1,26 @@
 import "../styles/EditorArea.css";
 
-export function EditorArea({
-  updateFirstName,
-  updateLastName,
-  updateEmail,
-  updatePhone,
-}) {
+export function EditorArea({ generalInfo, schoolStuff, updateFuncs }) {
   return (
     <div className="editor-area">
       <InputSection
         sectionClass="editor-general-info"
         sectionTitle="General Info"
       >
-        <LabeledInput labelText="First name: " onChange={updateFirstName} />
-        <LabeledInput labelText="Last name: " onChange={updateLastName} />
+        <LabeledInput
+          labelText="First name: "
+          onChange={updateFuncs.firstName}
+        />
+        <LabeledInput labelText="Last name: " onChange={updateFuncs.lastName} />
         <LabeledInput
           labelText="Email: "
           inputType="email"
-          onChange={updateEmail}
+          onChange={updateFuncs.email}
         />
         <LabeledInput
           labelText="Phone: "
           inputType="tel"
-          onChange={updatePhone}
+          onChange={updateFuncs.phone}
         />
       </InputSection>
 
