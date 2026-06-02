@@ -33,6 +33,17 @@ function updateState(e, sectionObj, sectionObjFunc, key) {
   sectionObjFunc({ ...sectionObj, [key]: e.target.value });
 }
 
+function updateGroupState(e, sectionObj, sectionObjFunc, key) {
+  const id = e.target.dataset.id;
+  const newSectionObj = [...sectionObj];
+  const index = newSectionObj.findIndex((group) => group.id === id);
+  const newGroup = newSectionObj[index];
+
+  newGroup[key] = e.target.value;
+
+  sectionObjFunc(newSectionObj);
+}
+
 function App() {
   const [generalInfo, setGeneralInfo] = useState(initialGeneralInfo);
   const [schoolStuff, setSchoolStuff] = useState(initialSchoolStuff);
@@ -50,6 +61,13 @@ function App() {
     phone: (e) => updateState(e, generalInfo, setGeneralInfo, "phone"),
 
     // School Stuff //
+    studyTitle: (e) => e.target.dataset.id,
+
+    studyPlace: (e) =>
+      updateGroupState(e, schoolStuff, setSchoolStuff, "studyPlace"),
+
+    studyDate: (e) =>
+      updateGroupState(e, schoolStuff, setSchoolStuff, "studyDate"),
 
     // Practical Exp //
   };

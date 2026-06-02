@@ -20,7 +20,7 @@ export function PreviewArea({ generalInfo, schoolStuff }) {
       <div className="preview-school-stuff">
         <h2>School Stuff</h2>
         {schoolStuff.map((studyGroup) => (
-          <div className="preview-study-group" data-id={studyGroup.id} key={studyGroup.id}>
+          <div className="preview-study-group" key={studyGroup.id}>
             <h3>{studyGroup.studyTitle}</h3>
             <p>{studyGroup.studyPlace}</p>
             <p>{studyGroup.studyDate}</p>

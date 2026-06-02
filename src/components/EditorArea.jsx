@@ -9,17 +9,26 @@ export function EditorArea({ generalInfo, schoolStuff, updateFuncs }) {
       >
         <LabeledInput
           labelText="First name: "
+          inputType="text"
+          inputValue={generalInfo.firstName}
           onChange={updateFuncs.firstName}
         />
-        <LabeledInput labelText="Last name: " onChange={updateFuncs.lastName} />
+        <LabeledInput
+          labelText="Last name: "
+          inputType="text"
+          inputValue={generalInfo.lastName}
+          onChange={updateFuncs.lastName}
+        />
         <LabeledInput
           labelText="Email: "
           inputType="email"
+          inputValue={generalInfo.email}
           onChange={updateFuncs.email}
         />
         <LabeledInput
           labelText="Phone: "
           inputType="tel"
+          inputValue={generalInfo.phone}
           onChange={updateFuncs.phone}
         />
       </InputSection>
@@ -28,7 +37,27 @@ export function EditorArea({ generalInfo, schoolStuff, updateFuncs }) {
         sectionClass="editor-school-stuff"
         sectionTitle="School Stuff"
       >
-        <EditorStudyGroup studyTitle="General Studies" />
+        {schoolStuff.map((studyGroup) => (
+          <div className="editor-study-group" key={studyGroup.id}>
+            <h3 onClick={updateFuncs.studyTitle} data-id={studyGroup.id}>
+              {studyGroup.studyTitle}
+            </h3>
+            <LabeledInput
+              labelText="Study Place: "
+              inputType="text"
+              inputValue={studyGroup.studyPlace}
+              onChange={updateFuncs.studyPlace}
+              dataId={studyGroup.id}
+            />
+            <LabeledInput
+              labelText="Study Date: "
+              inputType="text"
+              inputValue={studyGroup.studyDate}
+              onChange={updateFuncs.studyDate}
+              dataId={studyGroup.id}
+            />
+          </div>
+        ))}
       </InputSection>
 
       <InputSection
@@ -37,16 +66,6 @@ export function EditorArea({ generalInfo, schoolStuff, updateFuncs }) {
       >
         <EditorJobGroup jobTitle="Chickfila" />
       </InputSection>
-    </div>
-  );
-}
-
-function EditorStudyGroup({ studyTitle }) {
-  return (
-    <div className={"editor-study-group "}>
-      <h3>{studyTitle}</h3>
-      <LabeledInput labelText="Study Place: " />
-      <LabeledInput labelText="Study Date: " />
     </div>
   );
 }
@@ -71,11 +90,16 @@ function InputSection({ sectionClass, sectionTitle, children }) {
   );
 }
 
-function LabeledInput({ labelText, inputType, onChange }) {
+function LabeledInput({ labelText, inputType, inputValue, onChange, dataId }) {
   return (
     <div className="labeled-input-group">
       <label>{labelText}</label>
-      <input type={inputType} onChange={onChange} />
+      <input
+        type={inputType}
+        value={inputValue}
+        onChange={onChange}
+        data-id={dataId}
+      />
     </div>
   );
 }
