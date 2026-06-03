@@ -15,7 +15,7 @@ const initialGeneralInfo = {
 };
 
 const initialSchoolStuff = [
-  {
+  /*   {
     id: crypto.randomUUID().slice(0, 7),
     studyTitle: 'General Studies',
     studyPlace: "Mr Mill's Schools",
@@ -26,17 +26,17 @@ const initialSchoolStuff = [
     studyTitle: 'Cell Biology',
     studyPlace: 'Miller Academy',
     studyDate: '2012-2016',
-  },
+  }, */
 ];
 
 const initialPracticalExp = [
-  {
+  /*   {
     id: crypto.randomUUID().slice(0, 7),
     title: 'Chickfila',
     position: 'burger flipper',
     description: 'flippin burgers',
     date: '2026-2026',
-  },
+  }, */
 ];
 
 function updateState(e, sectionObj, sectionObjFunc, key) {
