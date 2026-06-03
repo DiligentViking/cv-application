@@ -59,11 +59,29 @@ function App() {
   const [schoolStuff, setSchoolStuff] = useState(initialSchoolStuff);
   const [practicalExp, setPracticalExp] = useState(initialPracticalExp);
 
+  const [editTitleId, setEditTitleId] = useState(null);
+
+  const editTitleAPI = {
+    editTitleId,
+
+    editTitle: (e) => {
+      setEditTitleId(e.target.dataset.id);
+    },
+
+    confirmTitleEdit: (e) => {
+      if (e.key === 'Enter') setEditTitleId(null);
+    },
+  };
+
   const addStudyGroup = () => {
+    const id = crypto.randomUUID().slice(0, 7);
+
+    setEditTitleId(id);
+
     setSchoolStuff([
       ...schoolStuff,
       {
-        id: crypto.randomUUID().slice(0, 7),
+        id,
         studyTitle: '',
         studyPlace: '',
         studyDate: '',
@@ -71,10 +89,14 @@ function App() {
     ]);
   };
   const addJobGroup = () => {
+    const id = crypto.randomUUID().slice(0, 7);
+
+    setEditTitleId(id);
+
     setPracticalExp([
       ...practicalExp,
       {
-        id: crypto.randomUUID().slice(0, 7),
+        id,
         title: '',
         position: '',
         description: '',
@@ -123,6 +145,7 @@ function App() {
           generalInfo={generalInfo}
           schoolStuff={schoolStuff}
           practicalExp={practicalExp}
+          editTitleAPI={editTitleAPI}
           addStudyGroup={addStudyGroup}
           addJobGroup={addJobGroup}
           updateFuncs={updateFuncs}

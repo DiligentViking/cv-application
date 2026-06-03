@@ -1,26 +1,14 @@
-import { useState } from 'react';
 import '../styles/EditorArea.css';
 
 export function EditorArea({
   generalInfo,
   schoolStuff,
   practicalExp,
+  editTitleAPI,
   addStudyGroup,
   addJobGroup,
   updateFuncs,
 }) {
-  const [editTitleId, setEditTitleId] = useState(null);
-
-  function editTitle(e) {
-    setEditTitleId(e.target.dataset.id);
-  }
-
-  function confirmTitleEdit(e) {
-    if (e.key === 'Enter') {
-      setEditTitleId(null);
-    }
-  }
-
   return (
     <div className='editor-area'>
       <InputSection
@@ -59,9 +47,9 @@ export function EditorArea({
       >
         {schoolStuff.map((studyGroup) => (
           <div className='editor-study-group' key={studyGroup.id}>
-            {!(editTitleId === studyGroup.id) &&
+            {!(editTitleAPI.editTitleId === studyGroup.id) &&
             studyGroup.studyTitle.length ? (
-              <h3 onClick={editTitle} data-id={studyGroup.id}>
+              <h3 onClick={editTitleAPI.editTitle} data-id={studyGroup.id}>
                 {studyGroup.studyTitle}
               </h3>
             ) : (
@@ -69,7 +57,7 @@ export function EditorArea({
                 labelText=''
                 inputType='text'
                 inputValue={studyGroup.studyTitle}
-                onKeyDown={confirmTitleEdit}
+                onKeyDown={editTitleAPI.confirmTitleEdit}
                 onChange={updateFuncs.studyTitle}
                 dataId={studyGroup.id}
               />
@@ -100,8 +88,9 @@ export function EditorArea({
       >
         {practicalExp.map((jobGroup) => (
           <div className='editor-job-group' key={jobGroup.id}>
-            {!(editTitleId === jobGroup.id) && jobGroup.title.length ? (
-              <h3 onClick={editTitle} data-id={jobGroup.id}>
+            {!(editTitleAPI.editTitleId === jobGroup.id) &&
+            jobGroup.title.length ? (
+              <h3 onClick={editTitleAPI.editTitle} data-id={jobGroup.id}>
                 {jobGroup.title}
               </h3>
             ) : (
@@ -109,7 +98,7 @@ export function EditorArea({
                 labelText=''
                 inputType='text'
                 inputValue={jobGroup.title}
-                onKeyDown={confirmTitleEdit}
+                onKeyDown={editTitleAPI.confirmTitleEdit}
                 onChange={updateFuncs.title}
                 dataId={jobGroup.id}
               />
