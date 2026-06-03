@@ -1,26 +1,26 @@
-import "../styles/PreviewArea.css";
+import '../styles/PreviewArea.css';
 
 export function PreviewArea({ generalInfo, schoolStuff, practicalExp }) {
   return (
-    <div className="preview-area">
-      <h2 className="preview-name">
-        {generalInfo.firstName + " " + generalInfo.lastName}
+    <div className='preview-area'>
+      <h2 className='preview-name'>
+        {generalInfo.firstName + ' ' + generalInfo.lastName}
       </h2>
-      <a className="preview-email" href="mailto:notarealmando@newrepublic.com">
+      <a className='preview-email' href='mailto:notarealmando@newrepublic.com'>
         {generalInfo.email}
       </a>
       <br />
-      <a className="preview-phone" href="tel:404-404-4040">
+      <a className='preview-phone' href='tel:404-404-4040'>
         {generalInfo.phone}
       </a>
       <br />
       <br />
 
       <hr />
-      <div className="preview-school-stuff">
+      <div className='preview-school-stuff'>
         <h2>School Stuff</h2>
         {schoolStuff.map((studyGroup) => (
-          <div className="preview-study-group" key={studyGroup.id}>
+          <div className='preview-study-group' key={studyGroup.id}>
             <h3>{studyGroup.studyTitle}</h3>
             <p>{studyGroup.studyPlace}</p>
             <p>{studyGroup.studyDate}</p>
@@ -29,10 +29,10 @@ export function PreviewArea({ generalInfo, schoolStuff, practicalExp }) {
       </div>
 
       <hr />
-      <div className="preview-practical-exp">
+      <div className='preview-practical-exp'>
         <h2>Practical Exp</h2>
         {practicalExp.map((jobGroup) => (
-          <div className="preview-study-group" key={jobGroup.id}>
+          <div className='preview-study-group' key={jobGroup.id}>
             <h3>{jobGroup.title}</h3>
             <p>{jobGroup.position}</p>
             <p>{jobGroup.description}</p>

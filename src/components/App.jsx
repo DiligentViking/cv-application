@@ -1,41 +1,41 @@
-import { useState } from "react";
+import { useState } from 'react';
 
-import "../styles/App.css";
+import '../styles/App.css';
 
-import { Header } from "./Header.jsx";
-import { Footer } from "./Footer.jsx";
-import { EditorArea } from "./EditorArea.jsx";
-import { PreviewArea } from "./PreviewArea.jsx";
+import { Header } from './Header.jsx';
+import { Footer } from './Footer.jsx';
+import { EditorArea } from './EditorArea.jsx';
+import { PreviewArea } from './PreviewArea.jsx';
 
 const initialGeneralInfo = {
-  firstName: "",
-  lastName: "",
-  email: "",
-  phone: "",
+  firstName: '',
+  lastName: '',
+  email: '',
+  phone: '',
 };
 
 const initialSchoolStuff = [
   {
     id: crypto.randomUUID().slice(0, 7),
-    studyTitle: "General Studies",
+    studyTitle: 'General Studies',
     studyPlace: "Mr Mill's Schools",
-    studyDate: "2010-2011",
+    studyDate: '2010-2011',
   },
   {
     id: crypto.randomUUID().slice(0, 7),
-    studyTitle: "Cell Biology",
-    studyPlace: "Miller Academy",
-    studyDate: "2012-2016",
+    studyTitle: 'Cell Biology',
+    studyPlace: 'Miller Academy',
+    studyDate: '2012-2016',
   },
 ];
 
 const initialPracticalExp = [
   {
     id: crypto.randomUUID().slice(0, 7),
-    title: "Chickfila",
-    position: "burger flipper",
-    description: "flippin burgers",
-    date: "2026-2026",
+    title: 'Chickfila',
+    position: 'burger flipper',
+    description: 'flippin burgers',
+    date: '2026-2026',
   },
 ];
 
@@ -64,9 +64,9 @@ function App() {
       ...schoolStuff,
       {
         id: crypto.randomUUID().slice(0, 7),
-        studyTitle: "",
-        studyPlace: "",
-        studyDate: "",
+        studyTitle: '',
+        studyPlace: '',
+        studyDate: '',
       },
     ]);
   };
@@ -75,48 +75,48 @@ function App() {
       ...practicalExp,
       {
         id: crypto.randomUUID().slice(0, 7),
-        title: "",
-        position: "",
-        description: "",
-        date: "",
+        title: '',
+        position: '',
+        description: '',
+        date: '',
       },
     ]);
   };
 
   const updateFuncs = {
     // General Info //
-    firstName: (e) => updateState(e, generalInfo, setGeneralInfo, "firstName"),
+    firstName: (e) => updateState(e, generalInfo, setGeneralInfo, 'firstName'),
 
-    lastName: (e) => updateState(e, generalInfo, setGeneralInfo, "lastName"),
+    lastName: (e) => updateState(e, generalInfo, setGeneralInfo, 'lastName'),
 
-    email: (e) => updateState(e, generalInfo, setGeneralInfo, "email"),
+    email: (e) => updateState(e, generalInfo, setGeneralInfo, 'email'),
 
-    phone: (e) => updateState(e, generalInfo, setGeneralInfo, "phone"),
+    phone: (e) => updateState(e, generalInfo, setGeneralInfo, 'phone'),
 
     // School Stuff //
     studyTitle: (e) =>
-      updateGroupState(e, schoolStuff, setSchoolStuff, "studyTitle"),
+      updateGroupState(e, schoolStuff, setSchoolStuff, 'studyTitle'),
 
     studyPlace: (e) =>
-      updateGroupState(e, schoolStuff, setSchoolStuff, "studyPlace"),
+      updateGroupState(e, schoolStuff, setSchoolStuff, 'studyPlace'),
 
     studyDate: (e) =>
-      updateGroupState(e, schoolStuff, setSchoolStuff, "studyDate"),
+      updateGroupState(e, schoolStuff, setSchoolStuff, 'studyDate'),
 
     // Practical Exp //
-    title: (e) => updateGroupState(e, practicalExp, setPracticalExp, "title"),
+    title: (e) => updateGroupState(e, practicalExp, setPracticalExp, 'title'),
 
     position: (e) =>
-      updateGroupState(e, practicalExp, setPracticalExp, "position"),
+      updateGroupState(e, practicalExp, setPracticalExp, 'position'),
 
     description: (e) =>
-      updateGroupState(e, practicalExp, setPracticalExp, "description"),
+      updateGroupState(e, practicalExp, setPracticalExp, 'description'),
 
-    date: (e) => updateGroupState(e, practicalExp, setPracticalExp, "date"),
+    date: (e) => updateGroupState(e, practicalExp, setPracticalExp, 'date'),
   };
 
   return (
-    <div className="app">
+    <div className='app'>
       <Header />
       <main>
         <EditorArea
