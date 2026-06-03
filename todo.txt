@@ -21,3 +21,18 @@ Todo:
 -prob need to put the update funcs in the objects themselves!  So it is kind of like classes.
 
 -Studygroup and Jobgroup seem too similar.  Need to make DRY.
+
+-Some functionalities to add:
+ ~deletion [show on delete button on title click?]
+ ~actual exportation! [i know print and pdf can be done]
+ ~and maybe you can add your pictures
+
+-Add readme
+
+-Maybe a Customization area where you can change layout and colors and stuff.
+
+-STYLING!  And try to make it yourself.
+
+-And there is a good bit of ideas in the area of transitions.
+-Letters translate/fade down smoothly as you type?
+-layout changes, too.
