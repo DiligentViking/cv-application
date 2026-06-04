@@ -1,43 +1,26 @@
 import { useState } from 'react';
-
 import '../styles/App.css';
+import { DEV } from '../dev.js';
 
 import { Header } from './Header.jsx';
 import { Footer } from './Footer.jsx';
 import { EditorArea } from './EditorArea.jsx';
 import { PreviewArea } from './PreviewArea.jsx';
 
-const initialGeneralInfo = {
-  firstName: '',
-  lastName: '',
-  email: '',
-  phone: '',
-};
+const devMode = false;
 
-const initialSchoolStuff = [
-  /*   {
-    id: crypto.randomUUID().slice(0, 7),
-    studyTitle: 'General Studies',
-    studyPlace: "Mr Mill's Schools",
-    studyDate: '2010-2011',
-  },
-  {
-    id: crypto.randomUUID().slice(0, 7),
-    studyTitle: 'Cell Biology',
-    studyPlace: 'Miller Academy',
-    studyDate: '2012-2016',
-  }, */
-];
+const initialGeneralInfo = devMode
+  ? DEV.generalInfo
+  : {
+      firstName: '',
+      lastName: '',
+      email: '',
+      phone: '',
+    };
 
-const initialPracticalExp = [
-  /*   {
-    id: crypto.randomUUID().slice(0, 7),
-    title: 'Chickfila',
-    position: 'burger flipper',
-    description: 'flippin burgers',
-    date: '2026-2026',
-  }, */
-];
+const initialSchoolStuff = devMode ? DEV.schoolStuff : [];
+
+const initialPracticalExp = devMode ? DEV.practicalExp : [];
 
 function updateState(e, sectionObj, sectionObjFunc, key) {
   sectionObjFunc({ ...sectionObj, [key]: e.target.value });
