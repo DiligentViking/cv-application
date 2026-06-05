@@ -88,13 +88,11 @@ function App() {
     const section = data[dataSection];
     const setter = stateSetters[dataSection];
 
-    const newSection = [...section];
-    const index = newSection.findIndex((group) => group.id === dataId);
-    const newGroup = newSection[index];
-
-    newGroup[name] = value;
-
-    setter(newSection);
+    setter(
+      section.map((group) =>
+        group.id === dataId ? { ...group, [name]: value } : group,
+      ),
+    );
   }
 
   function createGroup(e) {
