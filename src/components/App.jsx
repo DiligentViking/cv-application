@@ -22,10 +22,6 @@ const initialData = {
   practicalExp: devMode ? DEV.practicalExp : [],
 };
 
-function updateState(e, sectionObj, sectionObjFunc, key) {
-  sectionObjFunc({ ...sectionObj, [key]: e.target.value });
-}
-
 function updateGroupState(e, sectionObj, sectionObjFunc, key) {
   const id = e.target.dataset.id;
   const newSectionObj = [...sectionObj];
@@ -62,6 +58,22 @@ function App() {
     practicalExp,
   };
 
+  const stateSetters = {
+    generalInfo: setGeneralInfo,
+    schoolStuff: setSchoolStuff,
+    practicalExp: setPracticalExp,
+  };
+
+  function updateFlatState(e) {
+    const { name, value } = e.target;
+    const dataSection = e.target.dataset.section;
+
+    const section = data[dataSection];
+    const setter = stateSetters[dataSection];
+
+    setter({ ...section, [name]: value });
+  }
+
   const addStudyGroup = () => {
     const id = crypto.randomUUID().slice(0, 7);
 
@@ -94,38 +106,6 @@ function App() {
     ]);
   };
 
-  const updateFuncs = {
-    // General Info //
-    firstName: (e) => updateState(e, generalInfo, setGeneralInfo, 'firstName'),
-
-    lastName: (e) => updateState(e, generalInfo, setGeneralInfo, 'lastName'),
-
-    email: (e) => updateState(e, generalInfo, setGeneralInfo, 'email'),
-
-    phone: (e) => updateState(e, generalInfo, setGeneralInfo, 'phone'),
-
-    // School Stuff //
-    studyTitle: (e) =>
-      updateGroupState(e, schoolStuff, setSchoolStuff, 'studyTitle'),
-
-    studyPlace: (e) =>
-      updateGroupState(e, schoolStuff, setSchoolStuff, 'studyPlace'),
-
-    studyDate: (e) =>
-      updateGroupState(e, schoolStuff, setSchoolStuff, 'studyDate'),
-
-    // Practical Exp //
-    title: (e) => updateGroupState(e, practicalExp, setPracticalExp, 'title'),
-
-    position: (e) =>
-      updateGroupState(e, practicalExp, setPracticalExp, 'position'),
-
-    description: (e) =>
-      updateGroupState(e, practicalExp, setPracticalExp, 'description'),
-
-    date: (e) => updateGroupState(e, practicalExp, setPracticalExp, 'date'),
-  };
-
   return (
     <div className='app'>
       <Header />
@@ -135,7 +115,7 @@ function App() {
           editTitleAPI={editTitleAPI}
           addStudyGroup={addStudyGroup}
           addJobGroup={addJobGroup}
-          updateFuncs={updateFuncs}
+          updateFlatState={updateFlatState}
         />
         <PreviewArea data={data} />
       </main>

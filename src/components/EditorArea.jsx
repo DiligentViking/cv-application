@@ -5,7 +5,7 @@ export function EditorArea({
   editTitleAPI,
   addStudyGroup,
   addJobGroup,
-  updateFuncs,
+  updateFlatState,
 }) {
   return (
     <div className='editor-area'>
@@ -16,26 +16,34 @@ export function EditorArea({
         <LabeledInput
           labelText='First name: '
           inputType='text'
+          inputName='firstName'
           inputValue={data.generalInfo.firstName}
-          onChange={updateFuncs.firstName}
+          dataSection='generalInfo'
+          onChange={updateFlatState}
         />
         <LabeledInput
           labelText='Last name: '
           inputType='text'
+          inputName='lastName'
           inputValue={data.generalInfo.lastName}
-          onChange={updateFuncs.lastName}
+          dataSection='generalInfo'
+          onChange={updateFlatState}
         />
         <LabeledInput
           labelText='Email: '
           inputType='email'
+          inputName='email'
           inputValue={data.generalInfo.email}
-          onChange={updateFuncs.email}
+          dataSection='generalInfo'
+          onChange={updateFlatState}
         />
         <LabeledInput
           labelText='Phone: '
           inputType='tel'
+          inputName='phone'
           inputValue={data.generalInfo.phone}
-          onChange={updateFuncs.phone}
+          dataSection='generalInfo'
+          onChange={updateFlatState}
         />
       </InputSection>
 
@@ -56,7 +64,7 @@ export function EditorArea({
                 inputType='text'
                 inputValue={studyGroup.studyTitle}
                 onKeyDown={editTitleAPI.confirmTitleEdit}
-                onChange={updateFuncs.studyTitle}
+                onChange={null}
                 dataId={studyGroup.id}
               />
             )}
@@ -64,14 +72,14 @@ export function EditorArea({
               labelText='Study Place: '
               inputType='text'
               inputValue={studyGroup.studyPlace}
-              onChange={updateFuncs.studyPlace}
+              onChange={null}
               dataId={studyGroup.id}
             />
             <LabeledInput
               labelText='Study Date: '
               inputType='text'
               inputValue={studyGroup.studyDate}
-              onChange={updateFuncs.studyDate}
+              onChange={null}
               dataId={studyGroup.id}
             />
           </div>
@@ -97,7 +105,7 @@ export function EditorArea({
                 inputType='text'
                 inputValue={jobGroup.title}
                 onKeyDown={editTitleAPI.confirmTitleEdit}
-                onChange={updateFuncs.title}
+                onChange={null}
                 dataId={jobGroup.id}
               />
             )}
@@ -105,21 +113,21 @@ export function EditorArea({
               labelText='Position: '
               inputType='text'
               inputValue={jobGroup.position}
-              onChange={updateFuncs.position}
+              onChange={null}
               dataId={jobGroup.id}
             />
             <LabeledInput
               labelText='Description: '
               inputType='text'
               inputValue={jobGroup.description}
-              onChange={updateFuncs.description}
+              onChange={null}
               dataId={jobGroup.id}
             />
             <LabeledInput
               labelText='Date: '
               inputType='text'
               inputValue={jobGroup.date}
-              onChange={updateFuncs.date}
+              onChange={null}
               dataId={jobGroup.id}
             />
           </div>
@@ -144,6 +152,8 @@ function LabeledInput({
   labelText,
   inputType,
   inputValue,
+  inputName,
+  dataSection,
   onChange,
   onKeyDown,
   dataId,
@@ -154,7 +164,9 @@ function LabeledInput({
       <input
         type={inputType}
         value={inputValue}
+        name={inputName}
         onKeyDown={onKeyDown}
+        data-section={dataSection}
         onChange={onChange}
         data-id={dataId}
       />
