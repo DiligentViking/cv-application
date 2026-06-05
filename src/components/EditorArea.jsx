@@ -3,10 +3,9 @@ import '../styles/EditorArea.css';
 export function EditorArea({
   data,
   editTitleAPI,
-  addStudyGroup,
-  addJobGroup,
   updateFlatState,
   updateGroupState,
+  createGroup,
 }) {
   return (
     <div className='editor-area'>
@@ -93,7 +92,9 @@ export function EditorArea({
         ))}
       </InputSection>
       <br />
-      <button onClick={addStudyGroup}>Add study group</button>
+      <button onClick={createGroup} data-section='schoolStuff'>
+        Add study group
+      </button>
 
       <InputSection
         sectionClass='editor-practical-exp'
@@ -149,7 +150,9 @@ export function EditorArea({
         ))}
       </InputSection>
       <br />
-      <button onClick={addJobGroup}>Add job group</button>
+      <button onClick={createGroup} data-section='practicalExp'>
+        Add job group
+      </button>
     </div>
   );
 }

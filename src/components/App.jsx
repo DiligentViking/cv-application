@@ -9,15 +9,32 @@ import { PreviewArea } from './PreviewArea.jsx';
 
 const devMode = true;
 
+const sectionFields = {
+  generalInfo: {
+    firstName: '',
+    lastName: '',
+    email: '',
+    phone: '',
+  },
+
+  schoolStuff: {
+    id: '',
+    studyTitle: '',
+    studyPlace: '',
+    studyDate: '',
+  },
+
+  practicalExp: {
+    id: '',
+    title: '',
+    position: '',
+    description: '',
+    date: '',
+  },
+};
+
 const initialData = {
-  generalInfo: devMode
-    ? DEV.generalInfo
-    : {
-        firstName: '',
-        lastName: '',
-        email: '',
-        phone: '',
-      },
+  generalInfo: devMode ? DEV.generalInfo : sectionFields.generalInfo,
   schoolStuff: devMode ? DEV.schoolStuff : [],
   practicalExp: devMode ? DEV.practicalExp : [],
 };
@@ -80,37 +97,21 @@ function App() {
     setter(newSection);
   }
 
-  const addStudyGroup = () => {
+  function createGroup(e) {
+    const dataSection = e.target.dataset.section;
+
+    const section = data[dataSection];
+    const setter = stateSetters[dataSection];
+
+    const group = { ...sectionFields[dataSection] };
+
     const id = crypto.randomUUID().slice(0, 7);
+    group.id = id;
 
     setEditTitleId(id);
 
-    setSchoolStuff([
-      ...schoolStuff,
-      {
-        id,
-        studyTitle: '',
-        studyPlace: '',
-        studyDate: '',
-      },
-    ]);
-  };
-  const addJobGroup = () => {
-    const id = crypto.randomUUID().slice(0, 7);
-
-    setEditTitleId(id);
-
-    setPracticalExp([
-      ...practicalExp,
-      {
-        id,
-        title: '',
-        position: '',
-        description: '',
-        date: '',
-      },
-    ]);
-  };
+    setter([...section, group]);
+  }
 
   return (
     <div className='app'>
@@ -119,10 +120,9 @@ function App() {
         <EditorArea
           data={data}
           editTitleAPI={editTitleAPI}
-          addStudyGroup={addStudyGroup}
-          addJobGroup={addJobGroup}
           updateFlatState={updateFlatState}
           updateGroupState={updateGroupState}
+          createGroup={createGroup}
         />
         <PreviewArea data={data} />
       </main>
