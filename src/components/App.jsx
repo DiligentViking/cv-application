@@ -22,17 +22,6 @@ const initialData = {
   practicalExp: devMode ? DEV.practicalExp : [],
 };
 
-function updateGroupState(e, sectionObj, sectionObjFunc, key) {
-  const id = e.target.dataset.id;
-  const newSectionObj = [...sectionObj];
-  const index = newSectionObj.findIndex((group) => group.id === id);
-  const newGroup = newSectionObj[index];
-
-  newGroup[key] = e.target.value;
-
-  sectionObjFunc(newSectionObj);
-}
-
 function App() {
   const [generalInfo, setGeneralInfo] = useState(initialData.generalInfo);
   const [schoolStuff, setSchoolStuff] = useState(initialData.schoolStuff);
@@ -72,6 +61,23 @@ function App() {
     const setter = stateSetters[dataSection];
 
     setter({ ...section, [name]: value });
+  }
+
+  function updateGroupState(e) {
+    const { name, value } = e.target;
+    const dataSection = e.target.dataset.section;
+    const dataId = e.target.dataset.id;
+
+    const section = data[dataSection];
+    const setter = stateSetters[dataSection];
+
+    const newSection = [...section];
+    const index = newSection.findIndex((group) => group.id === dataId);
+    const newGroup = newSection[index];
+
+    newGroup[name] = value;
+
+    setter(newSection);
   }
 
   const addStudyGroup = () => {
@@ -116,6 +122,7 @@ function App() {
           addStudyGroup={addStudyGroup}
           addJobGroup={addJobGroup}
           updateFlatState={updateFlatState}
+          updateGroupState={updateGroupState}
         />
         <PreviewArea data={data} />
       </main>

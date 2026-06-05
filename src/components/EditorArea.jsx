@@ -6,6 +6,7 @@ export function EditorArea({
   addStudyGroup,
   addJobGroup,
   updateFlatState,
+  updateGroupState,
 }) {
   return (
     <div className='editor-area'>
@@ -62,24 +63,30 @@ export function EditorArea({
               <LabeledInput
                 labelText=''
                 inputType='text'
+                inputName='studyTitle'
                 inputValue={studyGroup.studyTitle}
                 onKeyDown={editTitleAPI.confirmTitleEdit}
-                onChange={null}
+                onChange={updateGroupState}
+                dataSection='schoolStuff'
                 dataId={studyGroup.id}
               />
             )}
             <LabeledInput
               labelText='Study Place: '
               inputType='text'
+              inputName='studyPlace'
               inputValue={studyGroup.studyPlace}
-              onChange={null}
+              onChange={updateGroupState}
+              dataSection='schoolStuff'
               dataId={studyGroup.id}
             />
             <LabeledInput
               labelText='Study Date: '
               inputType='text'
+              inputName='studyDate'
               inputValue={studyGroup.studyDate}
-              onChange={null}
+              onChange={updateGroupState}
+              dataSection='schoolStuff'
               dataId={studyGroup.id}
             />
           </div>
@@ -103,31 +110,39 @@ export function EditorArea({
               <LabeledInput
                 labelText=''
                 inputType='text'
+                inputName='title'
                 inputValue={jobGroup.title}
                 onKeyDown={editTitleAPI.confirmTitleEdit}
-                onChange={null}
+                onChange={updateGroupState}
+                dataSection='practicalExp'
                 dataId={jobGroup.id}
               />
             )}
             <LabeledInput
               labelText='Position: '
               inputType='text'
+              inputName='position'
               inputValue={jobGroup.position}
-              onChange={null}
+              onChange={updateGroupState}
+              dataSection='practicalExp'
               dataId={jobGroup.id}
             />
             <LabeledInput
               labelText='Description: '
               inputType='text'
+              inputName='description'
               inputValue={jobGroup.description}
-              onChange={null}
+              onChange={updateGroupState}
+              dataSection='practicalExp'
               dataId={jobGroup.id}
             />
             <LabeledInput
               labelText='Date: '
               inputType='text'
+              inputName='date'
               inputValue={jobGroup.date}
-              onChange={null}
+              onChange={updateGroupState}
+              dataSection='practicalExp'
               dataId={jobGroup.id}
             />
           </div>
@@ -166,8 +181,8 @@ function LabeledInput({
         value={inputValue}
         name={inputName}
         onKeyDown={onKeyDown}
-        data-section={dataSection}
         onChange={onChange}
+        data-section={dataSection}
         data-id={dataId}
       />
     </div>
