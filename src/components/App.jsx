@@ -7,20 +7,20 @@ import { Footer } from './Footer.jsx';
 import { EditorArea } from './EditorArea.jsx';
 import { PreviewArea } from './PreviewArea.jsx';
 
-const devMode = false;
+const devMode = true;
 
-const initialGeneralInfo = devMode
-  ? DEV.generalInfo
-  : {
-      firstName: '',
-      lastName: '',
-      email: '',
-      phone: '',
-    };
-
-const initialSchoolStuff = devMode ? DEV.schoolStuff : [];
-
-const initialPracticalExp = devMode ? DEV.practicalExp : [];
+const initialData = {
+  generalInfo: devMode
+    ? DEV.generalInfo
+    : {
+        firstName: '',
+        lastName: '',
+        email: '',
+        phone: '',
+      },
+  schoolStuff: devMode ? DEV.schoolStuff : [],
+  practicalExp: devMode ? DEV.practicalExp : [],
+};
 
 function updateState(e, sectionObj, sectionObjFunc, key) {
   sectionObjFunc({ ...sectionObj, [key]: e.target.value });
@@ -38,9 +38,9 @@ function updateGroupState(e, sectionObj, sectionObjFunc, key) {
 }
 
 function App() {
-  const [generalInfo, setGeneralInfo] = useState(initialGeneralInfo);
-  const [schoolStuff, setSchoolStuff] = useState(initialSchoolStuff);
-  const [practicalExp, setPracticalExp] = useState(initialPracticalExp);
+  const [generalInfo, setGeneralInfo] = useState(initialData.generalInfo);
+  const [schoolStuff, setSchoolStuff] = useState(initialData.schoolStuff);
+  const [practicalExp, setPracticalExp] = useState(initialData.practicalExp);
 
   const [editTitleId, setEditTitleId] = useState(null);
 
@@ -54,6 +54,12 @@ function App() {
     confirmTitleEdit: (e) => {
       if (e.key === 'Enter') setEditTitleId(null);
     },
+  };
+
+  const data = {
+    generalInfo,
+    schoolStuff,
+    practicalExp,
   };
 
   const addStudyGroup = () => {
@@ -125,19 +131,13 @@ function App() {
       <Header />
       <main>
         <EditorArea
-          generalInfo={generalInfo}
-          schoolStuff={schoolStuff}
-          practicalExp={practicalExp}
+          data={data}
           editTitleAPI={editTitleAPI}
           addStudyGroup={addStudyGroup}
           addJobGroup={addJobGroup}
           updateFuncs={updateFuncs}
         />
-        <PreviewArea
-          generalInfo={generalInfo}
-          schoolStuff={schoolStuff}
-          practicalExp={practicalExp}
-        />
+        <PreviewArea data={data} />
       </main>
       <Footer />
     </div>

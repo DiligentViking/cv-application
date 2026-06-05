@@ -1,9 +1,7 @@
 import '../styles/EditorArea.css';
 
 export function EditorArea({
-  generalInfo,
-  schoolStuff,
-  practicalExp,
+  data,
   editTitleAPI,
   addStudyGroup,
   addJobGroup,
@@ -18,25 +16,25 @@ export function EditorArea({
         <LabeledInput
           labelText='First name: '
           inputType='text'
-          inputValue={generalInfo.firstName}
+          inputValue={data.generalInfo.firstName}
           onChange={updateFuncs.firstName}
         />
         <LabeledInput
           labelText='Last name: '
           inputType='text'
-          inputValue={generalInfo.lastName}
+          inputValue={data.generalInfo.lastName}
           onChange={updateFuncs.lastName}
         />
         <LabeledInput
           labelText='Email: '
           inputType='email'
-          inputValue={generalInfo.email}
+          inputValue={data.generalInfo.email}
           onChange={updateFuncs.email}
         />
         <LabeledInput
           labelText='Phone: '
           inputType='tel'
-          inputValue={generalInfo.phone}
+          inputValue={data.generalInfo.phone}
           onChange={updateFuncs.phone}
         />
       </InputSection>
@@ -45,7 +43,7 @@ export function EditorArea({
         sectionClass='editor-school-stuff'
         sectionTitle='School Stuff'
       >
-        {schoolStuff.map((studyGroup) => (
+        {data.schoolStuff.map((studyGroup) => (
           <div className='editor-study-group' key={studyGroup.id}>
             {!(editTitleAPI.editTitleId === studyGroup.id) &&
             studyGroup.studyTitle.length ? (
@@ -86,7 +84,7 @@ export function EditorArea({
         sectionClass='editor-practical-exp'
         sectionTitle='Practical Exp'
       >
-        {practicalExp.map((jobGroup) => (
+        {data.practicalExp.map((jobGroup) => (
           <div className='editor-job-group' key={jobGroup.id}>
             {!(editTitleAPI.editTitleId === jobGroup.id) &&
             jobGroup.title.length ? (
